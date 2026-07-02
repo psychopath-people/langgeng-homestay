@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #FAF6F0; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    image-slot { display: block; width: 100%; height: 100%; }
+
+    @media (max-width: 768px) {
+      nav > div:first-child { padding: 16px 20px !important; }
+      #nav-links { display: none !important; }
+      #hamburger { display: flex !important; }
+      header[id="beranda"] { padding: 0 16px !important; }
+      header[id="beranda"] > div:first-child { height: 52vh !important; min-height: 340px !important; border-radius: 16px !important; }
+      header[id="beranda"] > div:first-child > div:last-child { padding: 28px 24px !important; }
+      /* booking bar */
+      header[id="beranda"] > div:nth-child(2) { flex-direction: column !important; margin: 12px 0 0 !important; border-radius: 14px !important; }
+      header[id="beranda"] > div:nth-child(2) label { border-right: none !important; border-bottom: 1px solid rgba(43,33,24,0.08) !important; }
+      header[id="beranda"] > div:nth-child(2) button { padding: 16px !important; justify-content: center !important; }
+      /* about */
+      section[id="tentang"] { grid-template-columns: 1fr !important; padding: 60px 20px !important; gap: 36px !important; }
+      section[id="tentang"] image-slot, section[id="tentang"] x-import { height: 280px !important; }
+      /* rooms */
+      section[id="kamar"] { padding: 60px 20px !important; }
+      section[id="kamar"] > div > div { grid-template-columns: 1fr !important; }
+      /* gallery */
+      section[id="galeri"] { padding: 60px 20px 40px !important; }
+      section[id="galeri"] > div { grid-template-columns: 1fr 1fr !important; grid-auto-rows: 160px !important; }
+      section[id="galeri"] > div > div { grid-column: span 2 !important; grid-row: span 1 !important; }
+      /* amenities */
+      section[data-screen-label="Fasilitas"] { padding: 60px 20px !important; }
+      section[data-screen-label="Fasilitas"] > div > div { grid-template-columns: 1fr 1fr !important; gap: 24px 20px !important; }
+      /* testimonials */
+      section[data-screen-label="Testimoni"] { padding: 60px 20px !important; }
+      /* location */
+      section[id="lokasi"] { padding: 60px 20px !important; }
+      section[id="lokasi"] > div { grid-template-columns: 1fr !important; gap: 32px !important; }
+      section[id="lokasi"] iframe { height: 280px !important; }
+      /* footer */
+      footer > div > div:first-child { grid-template-columns: 1fr !important; gap: 36px !important; }
+      footer { padding: 48px 20px 32px !important; }
+      footer > div > div:last-child { flex-direction: column !important; gap: 8px !important; text-align: center !important; }
+      /* wa cta */
+      div[style*="text-align: center; padding: 40px"] { padding: 32px 20px !important; }
+      /* chat widget */
+      #chat-widget { width: calc(100vw - 32px) !important; right: 16px !important; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      nav { padding: 16px 28px !important; }
+      header[id="beranda"] { padding: 0 24px !important; }
+      section[id="tentang"] { padding: 80px 28px !important; gap: 40px !important; }
+      section[id="kamar"] { padding: 80px 28px !important; }
+      section[id="kamar"] > div > div { grid-template-columns: 1fr 1fr !important; }
+      section[id="galeri"] { padding: 80px 28px !important; }
+      section[id="lokasi"] { padding: 80px 28px !important; }
+      section[id="lokasi"] > div { grid-template-columns: 1fr !important; }
+      section[data-screen-label="Fasilitas"] { padding: 80px 28px !important; }
+      section[data-screen-label="Fasilitas"] > div > div { grid-template-columns: repeat(2, 1fr) !important; }
+      footer { padding: 48px 28px 32px !important; }
+      footer > div > div:first-child { grid-template-columns: 1fr 1fr !important; gap: 36px !important; }
+    }
+  </style>
+</helmet>
+
+<div style="font-family: 'Inter', sans-serif; color: #2B2118; background: #FAF6F0; -webkit-font-smoothing: antialiased;">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav style="position: sticky; top: 0; z-index: 50; background: rgba(250,246,240,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(43,33,24,0.08);">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 48px;">
+      <a href="#beranda" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; letter-spacing: 0.02em; color: #2B2118; text-decoration: none;">Langgeng <span style="font-style: italic; color: {{ accent }};">Homestay</span></a>
+      <div id="nav-links" style="display: flex; align-items: center; gap: 36px;">
+        <a href="#tentang" style="font-size: 14px; font-weight: 500; color: #5C4B3A; text-decoration: none;">Tentang</a>
+        <a href="#kamar" style="font-size: 14px; font-weight: 500; color: #5C4B3A; text-decoration: none;">Kamar</a>
+        <a href="#galeri" style="font-size: 14px; font-weight: 500; color: #5C4B3A; text-decoration: none;">Galeri</a>
+        <a href="#lokasi" style="font-size: 14px; font-weight: 500; color: #5C4B3A; text-decoration: none;">Lokasi</a>
+        <button onclick="openChat()" style="font-size: 14px; font-weight: 600; color: #FAF6F0; background: {{ accent }}; padding: 11px 24px; border-radius: 999px; border: none; cursor: pointer;">Pesan Sekarang</button>
+      </div>
+      <!-- Hamburger -->
+      <button id="hamburger" onclick="toggleMenu()" style="display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px;">
+        <span class="bar" style="display: block; width: 24px; height: 2px; background: #2B2118; border-radius: 2px; transition: all 0.3s;"></span>
+        <span class="bar" style="display: block; width: 24px; height: 2px; background: #2B2118; border-radius: 2px; transition: all 0.3s;"></span>
+        <span class="bar" style="display: block; width: 24px; height: 2px; background: #2B2118; border-radius: 2px; transition: all 0.3s;"></span>
+      </button>
+    </div>
+    <!-- Mobile dropdown -->
+    <div id="mobile-menu" style="display: none; flex-direction: column; padding: 0 20px 20px; gap: 4px; border-top: 1px solid rgba(43,33,24,0.08);">
+      <a href="#tentang" onclick="toggleMenu()" style="font-size: 15px; font-weight: 500; color: #5C4B3A; text-decoration: none; padding: 12px 0; border-bottom: 1px solid rgba(43,33,24,0.06);">Tentang</a>
+      <a href="#kamar" onclick="toggleMenu()" style="font-size: 15px; font-weight: 500; color: #5C4B3A; text-decoration: none; padding: 12px 0; border-bottom: 1px solid rgba(43,33,24,0.06);">Kamar</a>
+      <a href="#galeri" onclick="toggleMenu()" style="font-size: 15px; font-weight: 500; color: #5C4B3A; text-decoration: none; padding: 12px 0; border-bottom: 1px solid rgba(43,33,24,0.06);">Galeri</a>
+      <a href="#lokasi" onclick="toggleMenu()" style="font-size: 15px; font-weight: 500; color: #5C4B3A; text-decoration: none; padding: 12px 0; border-bottom: 1px solid rgba(43,33,24,0.06);">Lokasi</a>
+      <button onclick="openChat(); toggleMenu();" style="margin-top: 8px; font-size: 15px; font-weight: 600; color: #FAF6F0; background: {{ accent }}; padding: 13px; border-radius: 12px; border: none; cursor: pointer; width: 100%;">Pesan Sekarang</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="beranda" data-screen-label="Hero" style="position: relative; padding: 0 48px;">
+    <div style="position: relative; height: 78vh; min-height: 560px; border-radius: 24px; overflow: hidden; margin-top: 16px;">
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="hero-main" shape="rect" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1920&q=80" placeholder="Foto eksterior / view terbaik (1920×1080)" style="position: absolute; inset: 0; width: 100%; height: 100%;" hint-size="100%,560px"></x-import>
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,22,15,0.15) 0%, rgba(30,22,15,0.55) 100%); pointer-events: none;"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 64px; pointer-events: none; animation: fadeUp 0.9s ease both;">
+        <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #F2E3D5;">Sobo · Banyuwangi · Indonesia</p>
+        <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 84px); font-weight: 500; line-height: 1.05; color: #FFFDF9; max-width: 14ch;">Lebih dari menginap, ini rumah kedua kamu.</h1>
+      </div>
+    </div>
+
+    <!-- Booking bar -->
+    <div style="position: relative; z-index: 5; max-width: 980px; margin: -44px auto 0; display: flex; align-items: stretch; gap: 0; background: #FFFDF9; border: 1px solid rgba(43,33,24,0.1); border-radius: 18px; box-shadow: 0 24px 48px -20px rgba(43,33,24,0.28); overflow: hidden;">
+      <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px 28px; border-right: 1px solid rgba(43,33,24,0.08);">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A7663;">Check-in</span>
+        <input type="date" value="{{ checkIn }}" onChange="{{ setCheckIn }}" style="border: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 15px; color: #2B2118; outline: none;">
+      </label>
+      <label style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 20px 28px; border-right: 1px solid rgba(43,33,24,0.08);">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A7663;">Check-out</span>
+        <input type="date" value="{{ checkOut }}" onChange="{{ setCheckOut }}" style="border: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 15px; color: #2B2118; outline: none;">
+      </label>
+      <label style="flex: 0.7; display: flex; flex-direction: column; gap: 6px; padding: 20px 28px;">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A7663;">Tamu</span>
+        <select value="{{ guests }}" onChange="{{ setGuests }}" style="border: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 15px; color: #2B2118; outline: none;">
+          <option value="1">1 tamu</option>
+          <option value="2">2 tamu</option>
+          <option value="3">3 tamu</option>
+          <option value="4">4 tamu</option>
+          <option value="5">5+ tamu</option>
+        </select>
+      </label>
+      <button onclick="openChat('Halo, saya ingin cek ketersediaan kamar.')" style="display: flex; align-items: center; gap: 10px; padding: 0 36px; background: {{ accent }}; color: #FFFDF9; font-size: 15px; font-weight: 600; border: none; cursor: pointer;" style-hover="opacity: 0.9;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        Cek Ketersediaan
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="tentang" data-screen-label="Tentang" style="display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: 1140px; margin: 0 auto; padding: 120px 48px 100px;">
+    <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="about-photo" shape="rounded" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" radius="20" placeholder="Foto suasana — teras, taman, atau ruang bersama" style="width: 100%; height: 520px;" hint-size="100%,520px"></x-import>
+    <div>
+      <p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{ accent }};">Tentang Kami</p>
+      <h2 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 500; line-height: 1.15;">Hangatnya rumah di kaki perbukitan Banyuwangi</h2>
+      <p style="margin: 0 0 18px; font-size: 16px; line-height: 1.75; color: #5C4B3A;">Langgeng Homestay berdiri di kawasan Sobo, Banyuwangi — cukup dekat untuk menjelajah kota, cukup tenang untuk benar-benar beristirahat. Setiap kamar kami rawat sendiri, dengan sentuhan kayu, linen bersih, dan udara pagi yang sejuk.</p>
+      <p style="margin: 0 0 32px; font-size: 16px; line-height: 1.75; color: #5C4B3A;">Dari sini, Kawah Ijen, Pantai Boom, dan pusat kuliner Banyuwangi mudah dijangkau. Pulang dari petualangan, sarapan hangat sudah menunggu.</p>
+      <div style="display: flex; gap: 48px;">
+        <div>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500; color: {{ accent }};">4.9</p>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #8A7663;">Rating tamu</p>
+        </div>
+        <div>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500; color: {{ accent }};">15 mnt</p>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #8A7663;">ke pusat kota</p>
+        </div>
+        <div>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500; color: {{ accent }};">24 jam</p>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #8A7663;">layanan tuan rumah</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROOMS ===== -->
+  <section id="kamar" data-screen-label="Kamar" style="background: #F2E9DE; padding: 100px 48px;">
+    <div style="max-width: 1140px; margin: 0 auto;">
+      <p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{ accent }};">Pilihan Kamar</p>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px;">
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 500; line-height: 1.15; max-width: 16ch;">Istirahat yang kamu butuhkan</h2>
+        <p style="margin: 0; font-size: 14px; color: #8A7663;">Harga per malam, sudah termasuk sarapan.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+        <sc-for list="{{ rooms }}" as="room" hint-placeholder-count="3">
+          <article style="background: #FFFDF9; border: 1px solid rgba(43,33,24,0.08); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ room.slotId }}" shape="rect" src="{{ room.photoSrc }}" placeholder="{{ room.photoHint }}" style="width: 100%; height: 240px;" hint-size="100%,240px"></x-import>
+            <div style="padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 12px; flex: 1;">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+                <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 600;">{{ room.name }}</h3>
+                <span style="font-size: 12px; color: #8A7663; white-space: nowrap;">{{ room.size }} · {{ room.capacity }} tamu</span>
+              </div>
+              <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #5C4B3A; flex: 1;">{{ room.description }}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <sc-for list="{{ room.amenities }}" as="am" hint-placeholder-count="4">
+                  <span style="font-size: 11.5px; font-weight: 500; color: #5C4B3A; background: #F2E9DE; padding: 5px 12px; border-radius: 999px;">{{ am }}</span>
+                </sc-for>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 18px; border-top: 1px solid rgba(43,33,24,0.08);">
+                <p style="margin: 0; font-size: 14px; color: #8A7663;"><span style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: #2B2118;">{{ room.price }}</span> / malam</p>
+                <button onclick="openChat('Halo, saya ingin memesan ' + '{{ room.name }}' + '.')" style="font-size: 13.5px; font-weight: 600; color: {{ accent }}; background: transparent; border: 1.5px solid {{ accent }}; padding: 9px 20px; border-radius: 999px; cursor: pointer;" style-hover="background: {{ accent }}; color: #FFFDF9;">Pesan</button>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="galeri" data-screen-label="Galeri" style="max-width: 1140px; margin: 0 auto; padding: 110px 48px 90px;">
+    <p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{ accent }}; text-align: center;">Galeri</p>
+    <h2 style="margin: 0 auto 52px; font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 500; line-height: 1.15; text-align: center; max-width: 20ch;">Suasana yang menunggu kamu</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 16px;">
+      <div style="grid-column: span 2; grid-row: span 2;">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-1" shape="rounded" radius="16" src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=1200&q=80" placeholder="Foto taman / halaman" style="width: 100%; height: 100%;" hint-size="100%,416px"></x-import>
+      </div>
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-2" shape="rounded" radius="16" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" placeholder="Detail kamar" style="width: 100%; height: 100%;" hint-size="100%,200px"></x-import>
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-3" shape="rounded" radius="16" src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80" placeholder="Sarapan / kuliner" style="width: 100%; height: 100%;" hint-size="100%,200px"></x-import>
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-4" shape="rounded" radius="16" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" placeholder="Kamar mandi" style="width: 100%; height: 100%;" hint-size="100%,200px"></x-import>
+      <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gal-5" shape="rounded" radius="16" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80" placeholder="Suasana sore" style="width: 100%; height: 100%;" hint-size="100%,200px"></x-import>
+    </div>
+  </section>
+
+  <!-- ===== AMENITIES ===== -->
+  <section data-screen-label="Fasilitas" style="background: #2B2118; color: #F2E9DE; padding: 100px 48px;">
+    <div style="max-width: 1140px; margin: 0 auto;">
+      <p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #D9A87E;">Fasilitas</p>
+      <h2 style="margin: 0 0 56px; font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 500; line-height: 1.15; color: #FFFDF9; max-width: 18ch;">Semua yang kamu perlukan, sudah termasuk</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 32px;">
+        <sc-for list="{{ amenities }}" as="a" hint-placeholder-count="8">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; flex-shrink: 0; border: 1px solid rgba(242,233,222,0.25); border-radius: 999px; display: grid; place-items: center; color: #D9A87E;" dangerouslySetInnerHTML="{{ a.icon }}"></div>
+            <span style="font-size: 15px; font-weight: 500;">{{ a.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section data-screen-label="Testimoni" style="max-width: 880px; margin: 0 auto; padding: 120px 48px; text-align: center;">
+    <p style="margin: 0 0 28px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{ accent }};">Kata Tamu Kami</p>
+    <p style="margin: 0 0 8px; font-size: 20px; letter-spacing: 4px; color: {{ accent }};">★★★★★</p>
+    <blockquote style="margin: 0 0 28px; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.4vw, 40px); font-weight: 500; font-style: italic; line-height: 1.35;">“{{ activeQuote }}”</blockquote>
+    <p style="margin: 0 0 40px; font-size: 14px; font-weight: 600; color: #8A7663;">{{ activeName }} · {{ activeCity }}</p>
+    <div style="display: flex; justify-content: center; gap: 10px;">
+      <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="3">
+        <button onClick="{{ dot.go }}" style="width: 10px; height: 10px; border-radius: 999px; border: none; cursor: pointer; padding: 0; background: {{ dot.color }};"></button>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== LOCATION / CONTACT ===== -->
+  <section id="lokasi" data-screen-label="Lokasi" style="background: #F2E9DE; padding: 100px 48px;">
+    <div style="max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center;">
+      <div>
+        <p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{ accent }};">Lokasi &amp; Kontak</p>
+        <h2 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 500; line-height: 1.15;">Temukan kami di Sobo</h2>
+        <p style="margin: 0 0 32px; font-size: 16px; line-height: 1.75; color: #5C4B3A;">Jl. [alamat lengkap], Sobo, Kec. Banyuwangi,<br>Kabupaten Banyuwangi, Jawa Timur.</p>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <button onclick="openChat('Halo, saya ingin bertanya soal Langgeng Homestay.')" style="display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; color: #2B2118; background: none; border: none; cursor: pointer; padding: 0;"><span style="color: {{ accent }};">Chat AI</span> Tanya kami sekarang</button>
+          <a href="{{ igLink }}" target="_blank" style="display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; color: #2B2118; text-decoration: none;"><span style="color: {{ accent }};">Instagram</span> {{ igHandle }}</a>
+        </div>
+      </div>
+      <iframe title="Peta lokasi" src="https://www.google.com/maps?q=Sobo,+Banyuwangi,+Jawa+Timur&output=embed" style="width: 100%; height: 420px; border: none; border-radius: 20px; filter: sepia(0.18) saturate(0.9);"></iframe>
+    </div>
+  </section>
+
+  <!-- ===== WHATSAPP CTA ===== -->
+  <div style="text-align: center; padding: 40px 48px; border-top: 1px solid rgba(43,33,24,0.08);">
+    <a href="{{ waLink }}" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #fff; font-size: 15px; font-weight: 600; padding: 13px 28px; border-radius: 999px; text-decoration: none;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .2 0 .6-.2 1z"/></svg>
+      Hubungi via WhatsApp
+    </a>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="background: #1E160F; color: #B7A48F; padding: 64px 48px 40px; font-family: 'Inter', sans-serif;">
+    <div style="max-width: 1140px; margin: 0 auto;">
+      <!-- Top row -->
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <!-- Brand -->
+        <div>
+          <p style="margin: 0 0 12px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #F2E9DE;">Langgeng <span style="font-style: italic; color: #D9A87E;">Homestay</span></p>
+          <p style="margin: 0 0 24px; font-size: 14px; line-height: 1.7; color: #8A7663; max-width: 28ch;">Penginapan nyaman di Sobo, Banyuwangi — dekat Kawah Ijen, Pantai Boom, dan pusat kota.</p>
+          <div style="display: flex; gap: 12px;">
+            <a href="{{ waLink }}" target="_blank" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; color: #B7A48F; text-decoration: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .2 0 .6-.2 1z"/></svg>
+            </a>
+            <a href="{{ igLink }}" target="_blank" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; color: #B7A48F; text-decoration: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Nav -->
+        <div>
+          <p style="margin: 0 0 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #D9A87E;">Navigasi</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <a href="#beranda" style="font-size: 14px; color: #8A7663; text-decoration: none;">Beranda</a>
+            <a href="#tentang" style="font-size: 14px; color: #8A7663; text-decoration: none;">Tentang</a>
+            <a href="#kamar" style="font-size: 14px; color: #8A7663; text-decoration: none;">Kamar</a>
+            <a href="#galeri" style="font-size: 14px; color: #8A7663; text-decoration: none;">Galeri</a>
+            <a href="#lokasi" style="font-size: 14px; color: #8A7663; text-decoration: none;">Lokasi</a>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div>
+          <p style="margin: 0 0 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #D9A87E;">Kontak</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <p style="margin: 0; font-size: 14px; color: #8A7663; line-height: 1.6;">Sobo, Kec. Banyuwangi,<br>Jawa Timur</p>
+            <a href="{{ waLink }}" target="_blank" style="font-size: 14px; color: #8A7663; text-decoration: none;">{{ waDisplay }}</a>
+            <a href="{{ igLink }}" target="_blank" style="font-size: 14px; color: #8A7663; text-decoration: none;">{{ igHandle }}</a>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom row -->
+      <div style="padding-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+        <p style="margin: 0; font-size: 12px; color: #5C4B3A;">© 2026 Langgeng Homestay. All rights reserved.</p>
+        <p style="margin: 0; font-size: 12px; color: #5C4B3A;">Sobo · Banyuwangi · Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== AI CHAT BUTTON ===== -->
+  <button onclick="openChat()" title="Chat dengan AI" style="position: fixed; right: 28px; bottom: 28px; z-index: 60; width: 58px; height: 58px; border-radius: 999px; background: #B45A3C; border: none; display: grid; place-items: center; color: #fff; box-shadow: 0 12px 28px -8px rgba(180,90,60,0.55); cursor: pointer;">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+  </button>
+
+  <!-- ===== AI CHAT WIDGET ===== -->
+  <div id="chat-widget" style="display:none; position: fixed; right: 28px; bottom: 100px; z-index: 70; width: 360px; background: #FFFDF9; border-radius: 20px; box-shadow: 0 24px 64px -12px rgba(43,33,24,0.28); overflow: hidden; font-family: 'Inter', sans-serif;">
+    <!-- Header -->
+    <div style="background: #B45A3C; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: grid; place-items: center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div>
+          <p style="margin:0; font-size: 14px; font-weight: 600; color: #fff;">Langgeng AI</p>
+          <p style="margin:0; font-size: 11px; color: rgba(255,255,255,0.75);">Asisten Homestay</p>
+        </div>
+      </div>
+      <button onclick="closeChat()" style="background: none; border: none; color: white; cursor: pointer; padding: 4px; font-size: 20px; line-height: 1;">×</button>
+    </div>
+    <!-- Messages -->
+    <div id="chat-messages" style="height: 320px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; gap: 8px; align-items: flex-start;">
+        <div style="width: 28px; height: 28px; border-radius: 50%; background: #B45A3C; flex-shrink: 0; display: grid; place-items: center;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div style="background: #F2E9DE; padding: 10px 14px; border-radius: 0 14px 14px 14px; font-size: 13.5px; line-height: 1.5; color: #2B2118; max-width: 260px;">
+          Halo! Saya asisten Langgeng Homestay 👋<br>Bisa bantu cek ketersediaan kamar, info harga, atau tanya-tanya soal Banyuwangi. Ada yang bisa saya bantu?
+        </div>
+      </div>
+    </div>
+    <!-- Input -->
+    <div style="padding: 12px 16px; border-top: 1px solid rgba(43,33,24,0.08); display: flex; gap: 8px;">
+      <input id="chat-input" type="text" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter') sendChat()" style="flex: 1; border: 1px solid rgba(43,33,24,0.15); border-radius: 999px; padding: 10px 16px; font-family: 'Inter', sans-serif; font-size: 13.5px; color: #2B2118; background: #FAF6F0; outline: none;">
+      <button onclick="sendChat()" style="width: 40px; height: 40px; border-radius: 50%; background: #B45A3C; border: none; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const N8N_WEBHOOK_URL = 'YOUR_N8N_WEBHOOK_URL'; // ganti dengan URL webhook N8n kamu
+
+    function openChat(prefill) {
+      document.getElementById('chat-widget').style.display = 'block';
+      if (prefill) {
+        document.getElementById('chat-input').value = prefill;
+        document.getElementById('chat-input').focus();
+      } else {
+        document.getElementById('chat-input').focus();
+      }
+    }
+
+    function closeChat() {
+      document.getElementById('chat-widget').style.display = 'none';
+    }
+
+    function appendMessage(text, isUser) {
+      const container = document.getElementById('chat-messages');
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;gap:8px;align-items:flex-start;' + (isUser ? 'flex-direction:row-reverse;' : '');
+
+      const avatar = document.createElement('div');
+      avatar.style.cssText = 'width:28px;height:28px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;background:' + (isUser ? '#5C4B3A' : '#B45A3C');
+      avatar.textContent = isUser ? 'T' : 'AI';
+
+      const bubble = document.createElement('div');
+      bubble.style.cssText = 'padding:10px 14px;border-radius:' + (isUser ? '14px 0 14px 14px' : '0 14px 14px 14px') + ';font-size:13.5px;line-height:1.5;color:#2B2118;max-width:260px;background:' + (isUser ? '#B45A3C' : '#F2E9DE') + ';' + (isUser ? 'color:#fff;' : '');
+      bubble.textContent = text;
+
+      wrap.appendChild(avatar);
+      wrap.appendChild(bubble);
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendTyping() {
+      const container = document.getElementById('chat-messages');
+      const wrap = document.createElement('div');
+      wrap.id = 'typing-indicator';
+      wrap.style.cssText = 'display:flex;gap:8px;align-items:flex-start;';
+      wrap.innerHTML = '<div style="width:28px;height:28px;border-radius:50%;background:#B45A3C;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0;">AI</div><div style="background:#F2E9DE;padding:10px 14px;border-radius:0 14px 14px 14px;font-size:13.5px;color:#8A7663;">Mengetik...</div>';
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function sendChat() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      appendMessage(text, true);
+      appendTyping();
+      try {
+        const res = await fetch(N8N_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, source: 'landing-page' })
+        });
+        const data = await res.json();
+        document.getElementById('typing-indicator')?.remove();
+        appendMessage(data.reply || data.message || 'Maaf, ada gangguan. Coba lagi ya 🙏', false);
+      } catch (e) {
+        document.getElementById('typing-indicator')?.remove();
+        appendMessage('Koneksi bermasalah. Silakan coba beberapa saat lagi.', false);
+      }
+    }
+  </script>
+
+</div>
+</x-dc>
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const open = menu.style.display === 'flex';
+    menu.style.display = open ? 'none' : 'flex';
+  }
+
+  // Active nav highlight berdasarkan section yg terlihat
+  window.addEventListener('scroll', function() {
+    const sections = ['beranda','tentang','kamar','galeri','lokasi'];
+    const links = document.querySelectorAll('#nav-links a, #mobile-menu a');
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 100) current = id;
+    });
+    links.forEach(a => {
+      const href = a.getAttribute('href');
+      a.style.color = href === '#' + current ? '#B45A3C' : '#5C4B3A';
+      a.style.fontWeight = href === '#' + current ? '600' : '500';
+    });
+  });
+</script>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;whatsappNumber&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;6281234567890&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Kontak&quot; },
+  &quot;instagramHandle&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;@langgeng.homestay&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Kontak&quot; },
+  &quot;accentColor&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#B45A3C&quot;, &quot;options&quot;: [&quot;#B45A3C&quot;, &quot;#8C6A4F&quot;, &quot;#5B7553&quot;, &quot;#A0563B&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Tampilan&quot; }
+}">
+class Component extends DCLogic {
+  state = { checkIn: "", checkOut: "", guests: "2", quoteIndex: 0 };
+
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      this.setState(s => ({ quoteIndex: (s.quoteIndex + 1) % 3 }));
+    }, 6000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+
+  renderVals() {
+    const accent = this.props.accentColor ?? "#B45A3C";
+    const waNumber = (this.props.whatsappNumber ?? "6281234567890").replace(/[^0-9]/g, "");
+    const waDisplay = "+" + waNumber.replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/, "$1 $2-$3-$4");
+    const igHandle = this.props.instagramHandle ?? "@langgeng.homestay";
+    const igLink = "https://instagram.com/" + igHandle.replace("@", "");
+    const wa = (msg) => "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(msg);
+    const waLink = wa("Halo Langgeng Homestay, saya ingin bertanya soal menginap.");
+
+    const fmt = (n) => "Rp " + n.toLocaleString("id-ID");
+    const roomsData = [
+      { name: "Kamar Standard", price: 250000, size: "20 m²", capacity: 2, slotId: "room-standard",
+        photoHint: "Foto Kamar Standard",
+        photoSrc: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80",
+        description: "Kamar hemat yang tetap nyaman — kasur empuk, jendela lebar, dan sirkulasi udara segar.",
+        amenities: ["Kipas / AC", "Kamar Mandi Dalam", "Sarapan"] },
+      { name: "Kamar Deluxe", price: 350000, size: "28 m²", capacity: 2, slotId: "room-deluxe",
+        photoHint: "Foto Kamar Deluxe",
+        photoSrc: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+        description: "Kamar luas dengan view taman privat. Pilihan favorit pasangan dan pelancong solo.",
+        amenities: ["AC", "Hot Shower", "TV", "Mini Fridge"] },
+      { name: "Kamar Keluarga", price: 500000, size: "36 m²", capacity: 4, slotId: "room-family",
+        photoHint: "Foto Kamar Keluarga",
+        photoSrc: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=900&q=80",
+        description: "Dua kasur besar dan ruang lega untuk keluarga — dekat area taman tempat anak bermain.",
+        amenities: ["AC", "Hot Shower", "TV", "Extra Bed"] },
+    ];
+    const rooms = roomsData.map(r => ({
+      ...r,
+      price: fmt(r.price),
+      waLink: wa("Halo, saya ingin memesan " + r.name + " di Langgeng Homestay."),
+    }));
+
+    const icon = (path) => ({ __html: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>' });
+    const amenities = [
+      { label: "Sarapan Termasuk", icon: icon('<path d="M3 11h18M5 11v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/><path d="M8 3v3M12 3v3M16 3v3"/>') },
+      { label: "WiFi High-Speed", icon: icon('<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/>') },
+      { label: "Parkir Gratis", icon: icon('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"/>') },
+      { label: "Taman & Teras", icon: icon('<path d="M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 13c0-3-2.5-5-5.5-5 0 3 2.5 5 5.5 5z"/>') },
+      { label: "Air Panas", icon: icon('<path d="M8 3c0 2-2 2.5-2 4.5S8 10 8 12M13 3c0 2-2 2.5-2 4.5s2 2.5 2 4.5M18 3c0 2-2 2.5-2 4.5s2 2.5 2 4.5"/><path d="M4 17h16v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2z"/>') },
+      { label: "Dapur Bersama", icon: icon('<path d="M4 3v7a2 2 0 0 0 2 2v9M8 3v7a2 2 0 0 1-2 2M15 12a3 3 0 0 1 3-3h2v12"/>') },
+      { label: "Antar-Jemput Stasiun", icon: icon('<path d="M5 17h14M6 17V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/>') },
+      { label: "Info Wisata Ijen", icon: icon('<path d="M3 20l6-12 4 7 3-4 5 9H3z"/>') },
+    ];
+
+    const testimonials = [
+      { quote: "Tempatnya bersih, nyaman, dan pemiliknya ramah banget. Pasti balik lagi!", name: "Rina S.", city: "Jakarta" },
+      { quote: "Lokasinya pas untuk trip ke Kawah Ijen. Pulang jam 10 pagi, kamar masih boleh dipakai istirahat dulu.", name: "Dimas P.", city: "Surabaya" },
+      { quote: "Sarapannya rumahan dan enak. Rasanya seperti menginap di rumah saudara sendiri.", name: "Ayu & keluarga", city: "Denpasar" },
+    ];
+    const t = testimonials[this.state.quoteIndex];
+    const dots = testimonials.map((_, i) => ({
+      color: i === this.state.quoteIndex ? accent : "rgba(43,33,24,0.18)",
+      go: () => this.setState({ quoteIndex: i }),
+    }));
+
+    const bookingMsg = "Halo Langgeng Homestay, saya ingin cek ketersediaan." +
+      (this.state.checkIn ? " Check-in: " + this.state.checkIn + "." : "") +
+      (this.state.checkOut ? " Check-out: " + this.state.checkOut + "." : "") +
+      " Jumlah tamu: " + this.state.guests + ".";
+
+    return {
+      accent, waLink, waDisplay, igLink, igHandle,
+      rooms, amenities, dots,
+      activeQuote: t.quote, activeName: t.name, activeCity: t.city,
+      checkIn: this.state.checkIn, checkOut: this.state.checkOut, guests: this.state.guests,
+      setCheckIn: (e) => this.setState({ checkIn: e.target.value }),
+      setCheckOut: (e) => this.setState({ checkOut: e.target.value }),
+      setGuests: (e) => this.setState({ guests: e.target.value }),
+      bookingLink: wa(bookingMsg),
+    };
+  }
+}
+</script>
+</body>
+</html>
